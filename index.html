@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Manager</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            margin-top: 50px;
+        }
+
+        .container {
+            background: white;
+            padding: 20px;
+            width: 400px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        .input-section {
+            display: flex;
+            gap: 10px;
+        }
+
+        input {
+            flex: 1;
+            padding: 10px;
+        }
+
+        button {
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            color: white;
+            cursor: pointer;
+        }
+
+        .add-btn {
+            background-color: green;
+        }
+
+        .complete-btn {
+            background-color: blue;
+        }
+
+        .edit-btn {
+            background-color: orange;
+        }
+
+        .delete-btn {
+            background-color: red;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+            margin-top: 20px;
+        }
+
+        li {
+            background: #eee;
+            margin-bottom: 10px;
+            padding: 10px;
+            border-radius: 5px;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .completed {
+            text-decoration: line-through;
+            color: gray;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Task Manager</h1>
+
+        <div class="input-section">
+            <input type="text" id="taskInput" placeholder="Enter task">
+            <button class="add-btn" onclick="addTask()">Add</button>
+        </div>
+
+        <ul id="taskList"></ul>
+    </div>
+
+    <script>
+
+        function addTask() {
+
+            let input = document.getElementById("taskInput");
+            let taskText = input.value.trim();
+
+            if(taskText === "") {
+                alert("Please enter a task");
+                return;
+            }
+
+            let li = document.createElement("li");
+
+            let span = document.createElement("span");
+            span.innerText = taskText;
+
+            let btnGroup = document.createElement("div");
+            btnGroup.className = "btn-group";
+
+            // Complete Button
+            let completeBtn = document.createElement("button");
+            completeBtn.innerText = "Complete";
+            completeBtn.className = "complete-btn";
+
+            completeBtn.onclick = function() {
+                span.classList.toggle("completed");
+            };
+
+            // Edit Button
+            let editBtn = document.createElement("button");
+            editBtn.innerText = "Edit";
+            editBtn.className = "edit-btn";
+
+            editBtn.onclick = function() {
+                let updatedTask = prompt("Edit task", span.innerText);
+
+                if(updatedTask !== null && updatedTask.trim() !== "") {
+                    span.innerText = updatedTask;
+                }
+            };
+
+            // Delete Button
+            let deleteBtn = document.createElement("button");
+            deleteBtn.innerText = "Delete";
+            deleteBtn.className = "delete-btn";
+
+            deleteBtn.onclick = function() {
+                li.remove();
+            };
+
+            btnGroup.appendChild(completeBtn);
+            btnGroup.appendChild(editBtn);
+            btnGroup.appendChild(deleteBtn);
+
+            li.appendChild(span);
+            li.appendChild(btnGroup);
+
+            document.getElementById("taskList").appendChild(li);
+
+            input.value = "";
+        }
+
+    </script>
+
+</body>
+</html>
