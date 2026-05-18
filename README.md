@@ -1,2 +1,25 @@
-# Task-Manager
-A simple Task Manager web app built using HTML, CSS, and JavaScript that allows users to add, edit, delete, and mark tasks as completed.
+# Task Manager App
+
+A simple Task Manager web application built using HTML, CSS, and JavaScript.
+
+## Features
+
+* Add tasks
+* Edit tasks
+* Delete tasks
+* Mark tasks as completed
+
+## Technologies Used
+
+* HTML
+* CSS
+* JavaScript
+
+## How to Run
+
+1. Download or clone the repository
+2. Open `index.html` in your browser
+
+## Author
+
+Apurva Dighe
